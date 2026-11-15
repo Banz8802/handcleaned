@@ -25,6 +25,7 @@ export interface PillarBenefit {
 
 export interface AboutPageContent {
   hero: {
+    videoUrl?: string;
     badgeText: string;
     heading: string;
     subheading: string;

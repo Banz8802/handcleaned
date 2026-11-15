@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 
 function WaveDivider() {
@@ -78,16 +79,41 @@ interface AboutUsHeroSectionProps {
 export default function AboutUsHeroSection({ content: customContent }: AboutUsHeroSectionProps) {
   const content = customContent || getSiteContent().aboutPage.hero;
   const headingLines = (content.heading || "").split("\n");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoUrl = content.videoUrl || "/videos/hero-bg-final.webm";
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch((err) => {
+        console.log("Autoplay was prevented:", err);
+      });
+    }
+  }, [videoUrl]);
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-gradient-to-br from-[#00AEEF] via-[#17739C] to-[#1A2E44] z-0"
+      className="relative w-full overflow-hidden bg-[#00AEEF] z-0"
       aria-label="About Us Hero"
     >
-      {/* Ambient background glow circle */}
+      {/* Background Video (same as homepage) */}
+      <video
+        key={videoUrl}
+        ref={videoRef}
+        src={videoUrl}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      />
+
+      {/* Overlay to ensure text readability */}
       <div
-        aria-hidden="true"
-        className="absolute -top-20 -right-20 w-80 h-80 bg-[#FFE67B]/20 rounded-full blur-3xl pointer-events-none z-0"
+        className="absolute inset-0 z-0"
+        style={{
+          background: "linear-gradient(135deg, rgba(0, 174, 239, 0.4) 0%, rgba(26, 46, 68, 0.6) 100%)",
+        }}
       />
 
       {/* Hero Content */}
