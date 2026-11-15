@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/seoConfig";
 import CommercialHeroSection from "@/components/sections/CommercialHeroSection";
 import CommercialPricingSection from "@/components/sections/CommercialPricingSection";
 import LinenHireSection from "@/components/sections/LinenHireSection";
@@ -9,11 +10,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = {
-  title: "Commercial Cleaning, Linen Hire & Office Services Sydney | Hand Cleaned",
-  description:
-    "Professional commercial cleaning ($68/hr per cleaner excl. GST), premium linen hire packages (King $36, Single $30, Pool Towel $4.20 incl. GST), and custom extra services in Sydney.",
-};
+export const metadata: Metadata = buildPageMetadata('commercialCleaning');
 
 import { getAdminSiteContent } from "@/services/adminContentService";
 

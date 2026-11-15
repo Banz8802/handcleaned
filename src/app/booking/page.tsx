@@ -1,14 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/seoConfig";
 import BookingHero from "@/components/booking/BookingHero";
 import BookingFlow from "@/components/booking/BookingFlow";
 import TestimonialSection from "@/components/sections/TestimonialSection";
 
-export const metadata: Metadata = {
-  title: "Book Airbnb & House Cleaning Online | Hand Cleaned Sydney",
-  description:
-    "Easy online booking for Airbnb turnover, midstay, deep cleaning, and house cleaning in Sydney. Select your package, pick your schedule, and get instant quotes.",
-};
+export const metadata: Metadata = buildPageMetadata('booking');
 
 export default function BookingPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/seoConfig";
 import LinenHireSection from "@/components/sections/LinenHireSection";
 import CommercialServiceDetailsSection from "@/components/sections/CommercialServiceDetailsSection";
 import TestimonialSection from "@/components/sections/TestimonialSection";
@@ -6,11 +7,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = {
-  title: "Airbnb Linen Hire Packages & Supply Sydney | Hand Cleaned",
-  description:
-    "Premium hotel-quality Airbnb linen kit packs in Sydney. King Linen Kit Pack ($36.00), Single Linen Kit Pack ($30.00), and Pool Towel ($4.20) inclusive of GST with 7-day rental period.",
-};
+export const metadata: Metadata = buildPageMetadata('linenHire');
 
 export default function LinenHirePage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/seoConfig";
 import AirbnbHeroSection from "@/components/sections/AirbnbHeroSection";
 import AirbnbPricingSection from "@/components/sections/AirbnbPricingSection";
 import AirbnbServiceDetailsSection from "@/components/sections/AirbnbServiceDetailsSection";
@@ -8,11 +9,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = {
-  title: "Airbnb Cleaning Pricing & Turnover Services Sydney | Hand Cleaned",
-  description:
-    "Transparent Airbnb departure turnover, midstay refresh, and deep cleaning pricing in Sydney. Instant quotes from Studio to 5-bedroom properties with zero hidden fees.",
-};
+export const metadata: Metadata = buildPageMetadata('airbnbCleaning');
 
 import { getAdminSiteContent } from "@/services/adminContentService";
 

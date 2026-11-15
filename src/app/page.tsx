@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/seoConfig";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -7,6 +9,8 @@ import TestimonialSection from "@/components/sections/TestimonialSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 import { getAdminSiteContent } from "@/services/adminContentService";
+
+export const metadata: Metadata = buildPageMetadata('home');
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;

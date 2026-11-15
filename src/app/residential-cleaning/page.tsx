@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo/seoConfig";
 import ResidentialHeroSection from "@/components/sections/ResidentialHeroSection";
 import ResidentialPricingSection from "@/components/sections/ResidentialPricingSection";
 import ResidentialServiceDetailsSection from "@/components/sections/ResidentialServiceDetailsSection";
@@ -8,11 +9,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = {
-  title: "Residential Cleaning Services & Hourly Pricing Sydney | Hand Cleaned",
-  description:
-    "Flexible regular home cleaning ($60/hr per cleaner) and deep home cleaning ($68/hr per cleaner) in Sydney. Calculate custom cleaner team sizes with transparent hourly rates.",
-};
+export const metadata: Metadata = buildPageMetadata('residentialCleaning');
 
 import { getAdminSiteContent } from "@/services/adminContentService";
 
