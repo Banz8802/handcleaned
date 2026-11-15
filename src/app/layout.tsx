@@ -103,13 +103,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T8FG527B');`,
+})(window,document,'script','dataLayer','GTM-P674NV9M');`,
           }}
         />
         {/* Direct Google Tag Manager / gtag script */}
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-T8FG527B"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P674NV9M"
         />
         <script
           dangerouslySetInnerHTML={{
@@ -123,7 +123,7 @@ gtag('js', new Date());`,
         {/* Google Tag Manager (noscript) for Search Console verification & fallback */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-T8FG527B"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P674NV9M"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
