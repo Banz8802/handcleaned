@@ -7,7 +7,6 @@ import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import JsonLd from "@/components/seo/JsonLd";
 import { defaultSeoConfig, SITE_URL } from "@/lib/seo/seoConfig";
 import { headers } from "next/headers";
-import Script from "next/script";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -95,18 +94,41 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable} h-full`}>
-      <body className="min-h-full flex flex-col antialiased">
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-T8FG527B"
-          strategy="afterInteractive"
+      <head>
+        {/* Google Tag Manager Container Snippet (required in raw HTML for Search Console GTM verification) */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T8FG527B');`,
+          }}
         />
-        <Script id="google-gtag" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
+        {/* Direct Google Tag Manager / gtag script */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T8FG527B"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col antialiased">
+        {/* Google Tag Manager (noscript) for Search Console verification & fallback */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-T8FG527B"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         {!isAdminSubdomain && <JsonLd />}
         {!isAdminSubdomain && <Header />}
         {children}
