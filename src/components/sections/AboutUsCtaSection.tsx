@@ -47,7 +47,7 @@ export default function AboutUsCtaSection() {
             </Link>
 
             <a
-              href="tel:+61411289877"
+              href="tel:+61341089922"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#FFE67B] hover:bg-[#FFDE59] text-[#1A2E44] font-bold text-sm sm:text-base pl-2.5 pr-6 py-2 rounded-full transition-all duration-200 shadow-md hover:scale-[1.02]"
             >
               <span className="w-8 h-8 rounded-full bg-[#E5A000] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
@@ -60,7 +60,7 @@ export default function AboutUsCtaSection() {
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 005.429 5.43l.774-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                 </svg>
               </span>
-              <span>+61 411 289 877</span>
+              <span>+61 3 4108 9922</span>
             </a>
           </div>
 
