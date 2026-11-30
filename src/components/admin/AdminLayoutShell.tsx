@@ -68,6 +68,14 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
     title: 'Website Content',
     subtitle: 'Manage landing page copy, images, and public website features',
   },
+  '/admin/account': {
+    title: 'Account Settings',
+    subtitle: 'Manage your Handcleaned Admin account password',
+  },
+  '/account': {
+    title: 'Account Settings',
+    subtitle: 'Manage your Handcleaned Admin account password',
+  },
 };
 
 export function AdminLayoutShell({ children, userEmail, userName }: AdminLayoutShellProps) {
@@ -75,7 +83,12 @@ export function AdminLayoutShell({ children, userEmail, userName }: AdminLayoutS
   const pathname = usePathname();
 
   // If on login page, render clean full-screen view without admin chrome
-  if (pathname === '/admin/login' || pathname === '/login') {
+  if (
+    pathname === '/admin/login' ||
+    pathname === '/login' ||
+    pathname === '/admin/reset-password' ||
+    pathname === '/reset-password'
+  ) {
     return <>{children}</>;
   }
 

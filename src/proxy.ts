@@ -18,7 +18,7 @@ export function proxy(req: NextRequest) {
     }
 
     // 2. Standard admin routes on subdomain (/login, /dashboard, etc.) -> rewrite to /admin/*
-    const subdomainAdminRoutes = ['/login', '/dashboard', '/bookings', '/transactions', '/reports', '/pricing', '/pricelist', '/content'];
+    const subdomainAdminRoutes = ['/login', '/reset-password', '/dashboard', '/bookings', '/transactions', '/reports', '/pricing', '/pricelist', '/content', '/account'];
     for (const route of subdomainAdminRoutes) {
       if (pathname === route || pathname.startsWith(`${route}/`)) {
         url.pathname = `/admin${pathname}`;
@@ -29,6 +29,13 @@ export function proxy(req: NextRequest) {
     // 3. Admin API aliases on subdomain
     if (pathname === '/api/auth/login') {
       url.pathname = '/api/admin/auth/login';
+      return NextResponse.rewrite(url);
+    }
+    if (
+      pathname === '/api/auth/forgot-password' ||
+      pathname === '/api/auth/change-password'
+    ) {
+      url.pathname = `/api/admin/auth${pathname.replace('/api/auth', '')}`;
       return NextResponse.rewrite(url);
     }
     if (pathname === '/api/export-csv') {

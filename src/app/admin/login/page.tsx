@@ -2,8 +2,6 @@
 
 import React, { useState, useTransition } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { loginAdminAction } from '@/app/actions/adminActions';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -11,6 +9,36 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [forgotPassword, setForgotPassword] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  const handleForgotPasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    startTransition(async () => {
+      try {
+        const res = await fetch('/api/admin/auth/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          setErrorMessage(data.error || 'Unable to send the reset email.');
+          return;
+        }
+
+        setSuccessMessage(
+          'If an account exists for that email, a password reset link has been sent.'
+        );
+      } catch {
+        setErrorMessage('Unable to send the reset email. Please try again.');
+      }
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,7 +108,47 @@ export default function AdminLoginPage() {
               <span>{errorMessage}</span>
             </div>
           )}
+          {successMessage && (
+            <div className="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
+              {successMessage}
+            </div>
+          )}
 
+          {forgotPassword ? (
+            <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@handcleaned.com.au"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00AEEF] focus:bg-white transition-all font-medium"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={isPending}
+                className="w-full py-3 px-4 rounded-xl text-sm font-bold text-white bg-[#00AEEF] hover:bg-[#17739C] shadow-md disabled:opacity-60 cursor-pointer"
+              >
+                {isPending ? 'Sending reset link...' : 'Send Reset Link'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setForgotPassword(false);
+                  setErrorMessage(null);
+                  setSuccessMessage(null);
+                }}
+                className="w-full text-xs font-bold text-slate-500 hover:text-[#17739C] cursor-pointer"
+              >
+                Back to sign in
+              </button>
+            </form>
+          ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">
@@ -141,6 +209,20 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => {
+                  setForgotPassword(true);
+                  setErrorMessage(null);
+                  setSuccessMessage(null);
+                }}
+                className="text-xs font-bold text-[#17739C] hover:text-[#00AEEF] cursor-pointer"
+              >
+                Forgot password?
+              </button>
+            </div>
+
             <div className="pt-2">
               <button
                 type="submit"
@@ -161,6 +243,7 @@ export default function AdminLoginPage() {
               </button>
             </div>
           </form>
+          )}
 
           {/* Secure Note */}
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
