@@ -1,5 +1,6 @@
 import BookingForm from "@/components/ui/BookingForm";
 import Image from "next/image";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 
 // ---------------------------------------------------------------------------
@@ -80,7 +81,7 @@ export default function BookingSection() {
             <div className="w-full lg:w-[42%] xl:w-[38%] flex-shrink-0 p-8 lg:p-10 flex items-center">
               <div className="w-full max-w-[340px] mx-auto lg:mx-0">
                 <h2 id="booking-heading" className="sr-only">
-                  Book a Cleaning Service
+                  <SeoHeadingText id="booking-heading">Book a Cleaning Service</SeoHeadingText>
                 </h2>
                 <BookingForm />
               </div>

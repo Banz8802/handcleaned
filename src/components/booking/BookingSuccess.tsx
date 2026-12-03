@@ -39,9 +39,9 @@ export const BookingSuccess: React.FC<BookingSuccessProps> = ({
         </div>
 
         {/* Title & Subtitle */}
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
           Booking Request Received!
-        </h1>
+        </h2>
         <p className="text-slate-600 text-base mb-6">
           Thank you, <span className="font-semibold text-slate-900">{customerName}</span>.
         </p>

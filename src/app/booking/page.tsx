@@ -1,15 +1,23 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import BookingHero from "@/components/booking/BookingHero";
 import BookingFlow from "@/components/booking/BookingFlow";
 import TestimonialSection from "@/components/sections/TestimonialSection";
 
-export const metadata: Metadata = buildPageMetadata('booking');
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("booking");
+}
 
-export default function BookingPage() {
+export default async function BookingPage() {
+  const seo = await getPublishedPageSeo("booking");
+
   return (
-    <main className="flex flex-col min-h-screen">
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="flex flex-col min-h-screen">
       {/* Booking Hero Banner */}
       <BookingHero />
 
@@ -19,7 +27,8 @@ export default function BookingPage() {
       </Suspense>
 
       {/* Reused Testimonials Section */}
-      <TestimonialSection />
-    </main>
+        <TestimonialSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }

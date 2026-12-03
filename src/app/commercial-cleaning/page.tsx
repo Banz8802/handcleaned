@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import CommercialHeroSection from "@/components/sections/CommercialHeroSection";
 import CommercialPricingSection from "@/components/sections/CommercialPricingSection";
 import LinenHireSection from "@/components/sections/LinenHireSection";
@@ -10,18 +11,26 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = buildPageMetadata('commercialCleaning');
-
 import { getAdminSiteContent } from "@/services/adminContentService";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("commercialCleaning");
+}
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function CommercialCleaningPage() {
-  const content = await getAdminSiteContent();
+  const [content, seo] = await Promise.all([
+    getAdminSiteContent(),
+    getPublishedPageSeo("commercialCleaning"),
+  ]);
 
   return (
-    <main className="flex flex-col min-h-screen">
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <CommercialHeroSection content={content.commercialPage.hero} />
 
@@ -53,7 +62,8 @@ export default async function CommercialCleaningPage() {
       />
 
       {/* Reused Homepage Location Map Section */}
-      <LocationSection />
-    </main>
+        <LocationSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }

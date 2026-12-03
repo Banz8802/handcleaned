@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 function SectionLabel({ text }: { text: string }) {
   return (
@@ -46,7 +47,7 @@ export default function AboutUsServiceApproachSection() {
             id="service-approach-heading"
             className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1A2E44] leading-tight tracking-tight mb-4"
           >
-            Tailored Cleaning Solutions for Every Need
+            <SeoHeadingText id="service-approach-heading">Tailored Cleaning Solutions for Every Need</SeoHeadingText>
           </h2>
 
           <p className="text-gray-600 text-base leading-relaxed">

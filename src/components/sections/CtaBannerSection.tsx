@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface CtaBannerSectionProps {
   title?: string;
@@ -70,14 +71,16 @@ export default function CtaBannerSection({
         <div className="flex flex-col items-center text-center">
           
           {/* Main Headline */}
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight mb-8 max-w-[800px]">
-            {title}
-            {accentTitle && (
-              <>
-                <br />
-                <span className="text-[#2CBAE8] font-extrabold">{accentTitle}</span>
-              </>
-            )}
+          <h2 id="cta-heading" className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight mb-8 max-w-[800px]">
+            <SeoHeadingText id="cta-heading">
+              {title}
+              {accentTitle && (
+                <>
+                  <br />
+                  <span className="text-[#2CBAE8] font-extrabold">{accentTitle}</span>
+                </>
+              )}
+            </SeoHeadingText>
           </h2>
 
           {/* Action Buttons */}

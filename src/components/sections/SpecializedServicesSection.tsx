@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 // ── Icons for the 6 specialized services (Dark main outline, Light blue accent) ──
 function VacuumIcon() {
@@ -344,7 +345,7 @@ export default function SpecializedServicesSection() {
               id="specialized-heading"
               className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight mb-5"
             >
-              Why Choose Us?
+              <SeoHeadingText id="specialized-heading">Why Choose Us?</SeoHeadingText>
             </h2>
 
             {/* Supporting description */}

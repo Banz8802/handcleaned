@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 import { DEFAULT_COMMERCIAL_PACKAGE } from "@/lib/data/commercialPricing";
 import { getPricingRates, setPricingRates, type PricingRatesConfig } from "@/lib/data/pricingConfig";
 
 interface CommercialPricingSectionProps {
   onSelectOption?: (optionName: string, calculatedHourlyRate: number, cleanersCount: number) => void;
 }
-
 export default function CommercialPricingSection({ onSelectOption }: CommercialPricingSectionProps) {
   const router = useRouter();
   const [numCleaners, setNumCleaners] = useState<number>(1);
@@ -57,7 +57,7 @@ export default function CommercialPricingSection({ onSelectOption }: CommercialP
             id="commercial-pricing-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[700px] mx-auto mb-4"
           >
-            Commercial & Office Cleaning Pricing
+            <SeoHeadingText id="commercial-pricing-heading">Commercial & Office Cleaning Pricing</SeoHeadingText>
           </h2>
           <p className="text-gray-600 text-sm sm:text-base max-w-[620px] mx-auto leading-relaxed">
             Select the number of commercial cleaners required for your facility to calculate exact hourly rates.

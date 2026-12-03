@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 import { DEFAULT_LINEN_HIRE_PACKAGES } from "@/lib/data/commercialPricing";
 import { getPricingRates, setPricingRates, type PricingRatesConfig } from "@/lib/data/pricingConfig";
 
@@ -46,12 +47,12 @@ export default function LinenHireSection() {
           <span className="inline-block text-[#2CBAE8] text-xs font-semibold uppercase tracking-[0.18em] mb-3">
             Hotel Quality Supply
           </span>
-          <h2
-            id="linen-hire-heading"
+          <h1
+            id="hero-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[650px] mx-auto mb-3"
           >
-            Airbnb Linen Hire Services
-          </h2>
+            <SeoHeadingText id="hero-heading">Airbnb Linen Hire Services</SeoHeadingText>
+          </h1>
           <p className="text-gray-600 text-sm max-w-[600px] mx-auto">
             Fresh, crisp, premium hotel-grade linen kit packs delivered directly for your Airbnb & short-stay rentals.
           </p>

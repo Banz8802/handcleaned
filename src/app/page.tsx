@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -10,24 +11,33 @@ import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 import { getAdminSiteContent } from "@/services/adminContentService";
 
-export const metadata: Metadata = buildPageMetadata('home');
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("home");
+}
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function Home() {
-  const content = await getAdminSiteContent();
+  const [content, seo] = await Promise.all([
+    getAdminSiteContent(),
+    getPublishedPageSeo("home"),
+  ]);
 
   return (
-    <main className="flex flex-col">
-      <HeroSection content={content.hero} />
-      <AboutSection content={content.homeAbout} />
-      <ServicesSection />
-      <BookingSection />
-      <SpecializedServicesSection />
-      <TestimonialSection content={content.testimonials} />
-      <CtaBannerSection />
-      <LocationSection />
-    </main>
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="flex flex-col">
+        <HeroSection content={content.hero} />
+        <AboutSection content={content.homeAbout} />
+        <ServicesSection />
+        <BookingSection />
+        <SpecializedServicesSection />
+        <TestimonialSection content={content.testimonials} />
+        <CtaBannerSection />
+        <LocationSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }

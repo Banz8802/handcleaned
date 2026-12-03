@@ -1,5 +1,7 @@
 'use client';
 
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
+
 function WaveDivider() {
   return (
     <div
@@ -72,7 +74,7 @@ export default function TermsHeroSection() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-white leading-[1.18] tracking-tight mb-4">
-            Terms of Service
+            <SeoHeadingText id="hero-heading">Terms of Service</SeoHeadingText>
           </h1>
 
           {/* Subtitle */}

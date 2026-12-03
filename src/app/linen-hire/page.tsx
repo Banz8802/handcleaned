@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import LinenHireSection from "@/components/sections/LinenHireSection";
 import CommercialServiceDetailsSection from "@/components/sections/CommercialServiceDetailsSection";
 import TestimonialSection from "@/components/sections/TestimonialSection";
@@ -7,11 +8,18 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = buildPageMetadata('linenHire');
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("linenHire");
+}
 
-export default function LinenHirePage() {
+export default async function LinenHirePage() {
+  const seo = await getPublishedPageSeo("linenHire");
+
   return (
-    <main className="flex flex-col min-h-screen">
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="flex flex-col min-h-screen">
       {/* Linen Hire Main Section */}
       <LinenHireSection />
 
@@ -33,7 +41,8 @@ export default function LinenHirePage() {
       />
 
       {/* Reused Homepage Location Map Section */}
-      <LocationSection />
-    </main>
+        <LocationSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }

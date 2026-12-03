@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getSiteContent, type AboutPageContent } from "@/lib/data/contentConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 function SectionLabel({ text }: { text: string }) {
   return (
@@ -56,7 +57,7 @@ export default function AboutUsIntroSection({ content: customContent }: AboutUsI
               id="about-intro-heading"
               className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1A2E44] leading-tight tracking-tight mb-6"
             >
-              {content.heading}
+              <SeoHeadingText id="about-intro-heading">{content.heading}</SeoHeadingText>
             </h2>
 
             <div className="space-y-4 text-gray-600 text-base leading-relaxed mb-8">

@@ -1,4 +1,5 @@
 import type { CustomerDetails } from "@/lib/types/booking";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface Step5CustomerDetailsProps {
   customer: CustomerDetails;
@@ -35,7 +36,7 @@ export default function Step5CustomerDetails({
           Step 5 of 5
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#1A2E44]">
-          Customer Information & Payment
+          <SeoHeadingText id="booking-step5">Customer Information & Payment</SeoHeadingText>
         </h2>
         <p className="text-gray-500 text-sm mt-1">
           Enter your contact information and select your preferred payment method.

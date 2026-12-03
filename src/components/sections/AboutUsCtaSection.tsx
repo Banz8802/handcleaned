@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 export default function AboutUsCtaSection() {
   return (
@@ -22,7 +23,9 @@ export default function AboutUsCtaSection() {
 
           {/* Central PDF Closing Headline */}
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight mb-6">
-            At Hand Cleaned, <span className="text-[#00AEEF]">you are in good hands.</span>
+            <SeoHeadingText id="cta-heading">
+              At Hand Cleaned, <span className="text-[#00AEEF]">you are in good hands.</span>
+            </SeoHeadingText>
           </h2>
 
           <p className="text-gray-600 text-base sm:text-lg max-w-[620px] mx-auto mb-10 leading-relaxed">

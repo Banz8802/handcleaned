@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { getSiteContent, type TestimonialSectionContent } from "@/lib/data/contentConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface TestimonialSectionProps {
   content?: TestimonialSectionContent;
@@ -50,12 +51,14 @@ export default function TestimonialSection({ content: customContent }: Testimoni
             id="testimonial-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[600px] mx-auto"
           >
-            {headingLines.map((line, idx) => (
-              <span key={idx}>
-                {line}
-                {idx < headingLines.length - 1 && <br />}
-              </span>
-            ))}
+            <SeoHeadingText id="testimonial-heading">
+              {headingLines.map((line, idx) => (
+                <span key={idx}>
+                  {line}
+                  {idx < headingLines.length - 1 && <br />}
+                </span>
+              ))}
+            </SeoHeadingText>
           </h2>
         </div>
 

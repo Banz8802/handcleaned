@@ -1,4 +1,5 @@
 import { DEFAULT_PRICING_MATRIX as MATRIX_DATA } from "@/lib/data/airbnbPricing";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 export default function AirbnbAddonsSection() {
 
@@ -15,7 +16,7 @@ export default function AirbnbAddonsSection() {
             id="pricing-matrix-heading"
             className="text-3xl sm:text-4xl font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[650px] mx-auto mb-4"
           >
-            Complete Airbnb Pricing & Storey Schedule
+            <SeoHeadingText id="pricing-matrix-heading">Complete Airbnb Pricing & Storey Schedule</SeoHeadingText>
           </h2>
           <p className="text-gray-600 text-sm max-w-[600px] mx-auto">
             Full transparency across all property sizes and storey configurations. No hidden fees or surprise charges.

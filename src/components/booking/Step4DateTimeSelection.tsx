@@ -1,5 +1,6 @@
 import type { ScheduleDetails } from "@/lib/types/booking";
 import { TIME_SLOTS } from "@/lib/data/bookingData";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface Step4DateTimeSelectionProps {
   schedule: ScheduleDetails;
@@ -40,7 +41,7 @@ export default function Step4DateTimeSelection({
           Step 4 of 5
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#1A2E44]">
-          Select Date & Time
+          <SeoHeadingText id="booking-step4">Select Date & Time</SeoHeadingText>
         </h2>
         <p className="text-gray-500 text-sm mt-1">
           Choose your preferred cleaning date and arrival window.

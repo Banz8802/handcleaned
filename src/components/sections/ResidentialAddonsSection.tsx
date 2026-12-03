@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { DEFAULT_CLEANER_RATES } from "@/lib/data/residentialPricing";
 import { getPricingRates, setPricingRates, type PricingRatesConfig } from "@/lib/data/pricingConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 export default function ResidentialAddonsSection() {
   const [pricingRates, setPricingRatesState] = useState<PricingRatesConfig>(() => getPricingRates());
@@ -34,7 +35,7 @@ export default function ResidentialAddonsSection() {
             id="residential-matrix-heading"
             className="text-3xl sm:text-4xl font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[650px] mx-auto mb-4"
           >
-            Residential Cleaning Rate Schedule
+            <SeoHeadingText id="residential-matrix-heading">Residential Cleaning Rate Schedule</SeoHeadingText>
           </h2>
           <p className="text-gray-600 text-sm max-w-[600px] mx-auto">
             Full transparent breakdown of hourly team rates per cleaner.

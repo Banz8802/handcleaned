@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 function WaveDivider() {
   return (
@@ -126,12 +127,14 @@ export default function AboutUsHeroSection({ content: customContent }: AboutUsHe
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-white leading-[1.18] tracking-tight mb-5">
-            {headingLines.map((line, idx) => (
-              <span key={idx}>
-                {line}
-                {idx < headingLines.length - 1 && <br />}
-              </span>
-            ))}
+            <SeoHeadingText id="hero-heading">
+              {headingLines.map((line, idx) => (
+                <span key={idx}>
+                  {line}
+                  {idx < headingLines.length - 1 && <br />}
+                </span>
+              ))}
+            </SeoHeadingText>
           </h1>
 
           {/* Supporting Text */}
