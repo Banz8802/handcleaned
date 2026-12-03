@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { savePageSeoAction } from "@/app/actions/pageSeoActions";
 import type { PageSeoContent, SeoPageDefinition } from "@/lib/seo/pageSeo";
+import { auditSeoContent } from "@/lib/seo/seoAudit";
 
 type CheckStatus = "Good" | "Needs Improvement" | "Missing";
 
@@ -26,7 +27,7 @@ function CheckRow({ label, status, guidance }: { label: string; status: CheckSta
 }
 
 function CharacterCount({ value, recommended }: { value: string; recommended: string }) {
-  return <p className="mt-1.5 text-xs text-slate-500">{value.length} characters · recommended range: {recommended}</p>;
+  return <p className="mt-1.5 text-xs text-slate-500">{value.trim().length} characters · recommended range: {recommended}</p>;
 }
 
 export function PageSeoEditor({
@@ -55,27 +56,66 @@ export function PageSeoEditor({
   const [previewOpen, setPreviewOpen] = useState(false);
 
   const analysis = useMemo(() => {
+    const audit = auditSeoContent(data, definition);
+    const hasMissingField = (field: string) => audit.missingFields.some((finding) => finding.startsWith(field));
+    const hasRecommendation = (field: string) => audit.recommendations.some((finding) => finding.startsWith(field));
+    const getFieldStatus = (field: string, recommendation?: string): CheckStatus =>
+      hasMissingField(field)
+        ? "Missing"
+        : recommendation && hasRecommendation(recommendation)
+          ? "Needs Improvement"
+          : "Good";
     const checks: Array<{ label: string; status: CheckStatus; guidance?: string }> = [
-      { label: "SEO title", status: data.seo_title.trim() ? "Good" : "Missing" },
-      { label: "Meta description", status: data.meta_description.trim() ? "Good" : "Missing" },
-      { label: "H1 heading", status: data.h1_heading.trim() ? "Good" : "Missing" },
-      { label: "Multiple H1 headings", status: "Good", guidance: "This page has one managed H1 heading." },
-      { label: "Focus keywords", status: data.focus_keywords.length ? "Good" : "Missing" },
-      { label: "Canonical URL", status: data.canonical_url.trim() ? "Good" : "Missing" },
-      { label: "Open Graph image", status: data.og_image.trim() ? "Good" : "Missing" },
+      { label: "SEO title", status: getFieldStatus("SEO title is required.") },
+      { label: "Meta description", status: getFieldStatus("Meta description is required.") },
+      { label: "Managed H1 value", status: getFieldStatus("H1 heading is required.") },
+      {
+        label: "Focus keywords",
+        status: hasMissingField("At least one focus keyword") ? "Missing" : "Good",
+      },
+      {
+        label: "Canonical URL",
+        status: getFieldStatus("Canonical URL"),
+        guidance: "Must be a valid absolute HTTP(S) URL.",
+      },
+      {
+        label: "H2 headings",
+        status: hasMissingField("H2 heading") ? "Missing" : "Good",
+        guidance: "No H2 is required; configured H2 values must not be blank.",
+      },
+      {
+        label: "Open Graph title",
+        status: hasMissingField("Open Graph title") ? "Missing" : "Good",
+        guidance: data.og_title.trim() ? undefined : "Falls back to the SEO title.",
+      },
+      {
+        label: "Open Graph description",
+        status: hasMissingField("Open Graph description") ? "Missing" : "Good",
+        guidance: data.og_description.trim() ? undefined : "Falls back to the meta description.",
+      },
+      {
+        label: "Open Graph image",
+        status: getFieldStatus("Open Graph image"),
+        guidance: "Provide an absolute HTTP(S) URL or a site-relative image path.",
+      },
+      {
+        label: "Robots directives",
+        status: "Good",
+        guidance: `${data.robots_index ? "Index" : "Noindex"} · ${data.robots_follow ? "Follow" : "Nofollow"}`,
+      },
       {
         label: "SEO title length",
-        status: data.seo_title.length === 0 ? "Missing" : data.seo_title.length >= 30 && data.seo_title.length <= 60 ? "Good" : "Needs Improvement",
+        status: getFieldStatus("SEO title is required.", "SEO title is"),
         guidance: "A common recommendation is around 30–60 characters.",
       },
       {
         label: "Meta description length",
-        status: data.meta_description.length === 0 ? "Missing" : data.meta_description.length >= 70 && data.meta_description.length <= 160 ? "Good" : "Needs Improvement",
+        status: getFieldStatus("Meta description is required.", "Meta description is"),
         guidance: "A common recommendation is around 70–160 characters.",
       },
     ];
     return checks;
-  }, [data]);
+  }, [data, definition]);
 
   function update<K extends keyof PageSeoContent>(key: K, value: PageSeoContent[K]) {
     setData((current) => ({ ...current, [key]: value }));
@@ -329,6 +369,9 @@ export function PageSeoEditor({
             <div className="mt-2">
               {analysis.map((check) => <CheckRow key={check.label} {...check} />)}
             </div>
+            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              This checklist reviews configured values only; it does not inspect rendered page content.
+            </p>
           </section>
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
