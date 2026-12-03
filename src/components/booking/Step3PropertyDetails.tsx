@@ -7,6 +7,7 @@ import {
   getContractedBathrooms,
   calculateExtraBathroomFee,
 } from "@/lib/data/bookingData";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface Step3PropertyDetailsProps {
   property: PropertyDetails;
@@ -42,7 +43,7 @@ export default function Step3PropertyDetails({
           Step 3 of 5
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#1A2E44]">
-          Property Details
+          <SeoHeadingText id="booking-step3">Property Details</SeoHeadingText>
         </h2>
         <p className="text-gray-500 text-sm mt-1">
           Provide your property location, room count, and access details.

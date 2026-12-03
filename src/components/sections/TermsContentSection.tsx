@@ -1,23 +1,25 @@
 'use client';
 
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
+
 const SECTIONS_LIST = [
-  { id: "our-services", title: "Our Services" },
-  { id: "bookings", title: "Bookings" },
-  { id: "pricing-payment", title: "Pricing and Payment" },
-  { id: "cancellations", title: "Cancellations & Rescheduling" },
-  { id: "property-access", title: "Access to the Property" },
-  { id: "customer-responsibilities", title: "Customer Responsibilities" },
-  { id: "valuables-fragile", title: "Valuables & Fragile Items" },
-  { id: "cleaning-results", title: "Cleaning Results" },
-  { id: "damage-complaints", title: "Damage or Complaints" },
-  { id: "prohibited-activities", title: "Prohibited Activities" },
-  { id: "website-content", title: "Website Content" },
-  { id: "third-party-links", title: "Third-Party Links" },
-  { id: "privacy", title: "Privacy" },
-  { id: "changes-to-terms", title: "Changes to These Terms" },
-  { id: "limitation-liability", title: "Limitation of Liability" },
-  { id: "governing-law", title: "Governing Law" },
-  { id: "contact-us", title: "Contact Us" },
+  { id: "our-services", seoId: "terms-services", title: "Our Services" },
+  { id: "bookings", seoId: "terms-bookings", title: "Bookings" },
+  { id: "pricing-payment", seoId: "terms-payment", title: "Pricing and Payment" },
+  { id: "cancellations", seoId: "terms-cancel", title: "Cancellations & Rescheduling" },
+  { id: "property-access", seoId: "terms-access", title: "Access to the Property" },
+  { id: "customer-responsibilities", seoId: "terms-responsibilities", title: "Customer Responsibilities" },
+  { id: "valuables-fragile", seoId: "terms-valuables", title: "Valuables & Fragile Items" },
+  { id: "cleaning-results", seoId: "terms-results", title: "Cleaning Results" },
+  { id: "damage-complaints", seoId: "terms-damage", title: "Damage or Complaints" },
+  { id: "prohibited-activities", seoId: "terms-prohibited", title: "Prohibited Activities" },
+  { id: "website-content", seoId: "terms-content", title: "Website Content" },
+  { id: "third-party-links", seoId: "terms-links", title: "Third-Party Links" },
+  { id: "privacy", seoId: "terms-privacy", title: "Privacy" },
+  { id: "changes-to-terms", seoId: "terms-changes", title: "Changes to These Terms" },
+  { id: "limitation-liability", seoId: "terms-liability", title: "Limitation of Liability" },
+  { id: "governing-law", seoId: "terms-law", title: "Governing Law" },
+  { id: "contact-us", seoId: "terms-contact", title: "Contact Us" },
 ];
 
 export default function TermsContentSection() {
@@ -44,7 +46,7 @@ export default function TermsContentSection() {
                   <span className="text-[10px] font-bold text-[#00AEEF] bg-[#EBF6FB] px-1.5 py-0.5 rounded-md">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span>{item.title}</span>
+                  <span><SeoHeadingText id={item.seoId}>{item.title}</SeoHeadingText></span>
                 </a>
               ))}
             </nav>
@@ -59,7 +61,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   01
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Our Services</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-services">Our Services</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -77,7 +79,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   02
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Bookings</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-bookings">Bookings</SeoHeadingText></h2>
               </div>
               <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -109,7 +111,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   03
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Pricing and Payment</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-payment">Pricing and Payment</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -127,7 +129,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   04
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Cancellations and Rescheduling</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-cancel">Cancellations and Rescheduling</SeoHeadingText></h2>
               </div>
               <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -158,7 +160,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   05
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Access to the Property</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-access">Access to the Property</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -176,7 +178,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   06
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Customer Responsibilities</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-responsibilities">Customer Responsibilities</SeoHeadingText></h2>
               </div>
               <div className="space-y-4 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -209,7 +211,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   07
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Valuables and Fragile Items</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-valuables">Valuables and Fragile Items</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -227,7 +229,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   08
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Cleaning Results</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-results">Cleaning Results</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -245,7 +247,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   09
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Damage or Complaints</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-damage">Damage or Complaints</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -263,7 +265,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   10
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Prohibited Activities</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-prohibited">Prohibited Activities</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -281,7 +283,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   11
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Website Content</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-content">Website Content</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -299,7 +301,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   12
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Third-Party Links</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-links">Third-Party Links</SeoHeadingText></h2>
               </div>
               <p className="text-gray-600 text-sm leading-relaxed">
                 Our website may contain links to third-party websites or services. Hand Cleaned is not responsible for the content, availability, or practices of third-party websites.
@@ -312,7 +314,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   13
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Privacy</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-privacy">Privacy</SeoHeadingText></h2>
               </div>
               <p className="text-gray-600 text-sm leading-relaxed">
                 Information provided to Hand Cleaned through our website or booking process may be collected and used to provide services, communicate with customers, process bookings or payments, and operate our business.
@@ -325,7 +327,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   14
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Changes to These Terms</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-changes">Changes to These Terms</SeoHeadingText></h2>
               </div>
               <p className="text-gray-600 text-sm leading-relaxed">
                 Hand Cleaned may update these Terms of Service from time to time. Updated terms will be posted on this website with a revised effective date.
@@ -338,7 +340,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   15
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Limitation of Liability</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-liability">Limitation of Liability</SeoHeadingText></h2>
               </div>
               <div className="space-y-3 text-gray-600 text-sm leading-relaxed">
                 <p>
@@ -356,7 +358,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#EBF6FB] text-[#00AEEF] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   16
                 </span>
-                <h2 className="text-xl font-bold text-[#1A2E44]">Governing Law</h2>
+                <h2 className="text-xl font-bold text-[#1A2E44]"><SeoHeadingText id="terms-law">Governing Law</SeoHeadingText></h2>
               </div>
               <p className="text-gray-600 text-sm leading-relaxed">
                 These Terms of Service will be governed by the applicable laws of <strong>NSW, Sydney, Australia</strong>, without prejudice to any mandatory consumer protections that may apply.
@@ -374,7 +376,7 @@ export default function TermsContentSection() {
                 <span className="w-8 h-8 rounded-xl bg-[#00AEEF]/20 text-[#2CBAE8] font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                   17
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-white">Contact Us</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-white"><SeoHeadingText id="terms-contact">Contact Us</SeoHeadingText></h2>
               </div>
 
               <p className="text-white/80 text-sm leading-relaxed mb-6 max-w-[600px]">

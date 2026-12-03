@@ -1,6 +1,7 @@
 import type { BookingPackage, PropertyType, StoreyType } from "@/lib/types/booking";
 import type { PricingRatesConfig } from "@/lib/data/pricingConfig";
 import { calculatePackagePrice } from "@/lib/data/bookingData";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface Step2PackageSelectionProps {
   packages: BookingPackage[];
@@ -32,7 +33,7 @@ export default function Step2PackageSelection({
           Step 2 of 5
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#1A2E44]">
-          Choose Cleaning Package
+          <SeoHeadingText id="booking-step2">Choose Cleaning Package</SeoHeadingText>
         </h2>
         <p className="text-gray-500 text-sm mt-1">
           Select one of our 4 specialized Airbnb turnover packages. Prices dynamically adjust to your property size.

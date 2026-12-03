@@ -1,3 +1,5 @@
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
+
 function SectionLabel({ text }: { text: string }) {
   return (
     <span className="inline-block text-[#FFE67B] text-xs font-semibold uppercase tracking-[0.15em] mb-3">
@@ -5,7 +7,6 @@ function SectionLabel({ text }: { text: string }) {
     </span>
   );
 }
-
 export default function AboutUsMissionSection() {
   return (
     <section
@@ -33,7 +34,7 @@ export default function AboutUsMissionSection() {
             id="mission-heading"
             className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight mb-8"
           >
-            Our Mission
+            <SeoHeadingText id="mission-heading">Our Mission</SeoHeadingText>
           </h2>
 
           {/* Mission Quote Card */}

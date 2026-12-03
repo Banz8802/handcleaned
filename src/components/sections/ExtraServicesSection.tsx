@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 import { DEFAULT_EXTRA_SERVICES } from "@/lib/data/commercialPricing";
 
 export default function ExtraServicesSection() {
@@ -31,7 +32,7 @@ export default function ExtraServicesSection() {
             id="extra-services-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[700px] mx-auto mb-3"
           >
-            Extra Services — Optional Additional Charge
+            <SeoHeadingText id="extra-services-heading">Extra Services — Optional Additional Charge</SeoHeadingText>
           </h2>
           <p className="text-gray-600 text-sm max-w-[650px] mx-auto leading-relaxed">
             Select any specialized add-on services you require. These services require a tailored inspection or custom scope — our team will provide a manual quote after reviewing your request.

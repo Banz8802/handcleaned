@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import TermsHeroSection from "@/components/sections/TermsHeroSection";
 import TermsContentSection from "@/components/sections/TermsContentSection";
 
-export const metadata: Metadata = buildPageMetadata('termsOfService');
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("termsOfService");
+}
 
-export default function TermsOfServicePage() {
+export default async function TermsOfServicePage() {
+  const seo = await getPublishedPageSeo("termsOfService");
+
   return (
-    <main className="min-h-screen bg-white">
-      <TermsHeroSection />
-      <TermsContentSection />
-    </main>
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="min-h-screen bg-white">
+        <TermsHeroSection />
+        <TermsContentSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }

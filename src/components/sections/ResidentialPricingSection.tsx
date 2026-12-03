@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { DEFAULT_RESIDENTIAL_PACKAGES } from "@/lib/data/residentialPricing";
 import { getPricingRates, setPricingRates, type PricingRatesConfig } from "@/lib/data/pricingConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 
 interface ResidentialPricingSectionProps {
@@ -58,7 +59,7 @@ export default function ResidentialPricingSection({ onSelectOption }: Residentia
             id="residential-pricing-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[700px] mx-auto mb-4"
           >
-            Residential Cleaning Options
+            <SeoHeadingText id="residential-pricing-heading">Residential Cleaning Options</SeoHeadingText>
           </h2>
           <p className="text-gray-600 text-sm sm:text-base max-w-[620px] mx-auto leading-relaxed">
             Select the number of cleaners you require below to automatically calculate total hourly rates for Regular and Deep Home Cleaning.

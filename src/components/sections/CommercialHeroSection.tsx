@@ -1,6 +1,7 @@
 'use client';
 
 import Link from "next/link";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 function WaveDivider() {
   return (
@@ -122,12 +123,14 @@ export default function CommercialHeroSection({ content: customContent }: Commer
 
           {/* Title */}
           <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.15] tracking-tight mb-6">
-            {headingLines.map((line, idx) => (
-              <span key={idx}>
-                {line}
-                {idx < headingLines.length - 1 && <br />}
-              </span>
-            ))}
+            <SeoHeadingText id="hero-heading">
+              {headingLines.map((line, idx) => (
+                <span key={idx}>
+                  {line}
+                  {idx < headingLines.length - 1 && <br />}
+                </span>
+              ))}
+            </SeoHeadingText>
           </h1>
 
           {/* Subtitle */}

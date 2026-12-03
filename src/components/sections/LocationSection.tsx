@@ -1,3 +1,5 @@
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
+
 // ---------------------------------------------------------------------------
 // LocationSection
 //
@@ -56,7 +58,7 @@ export default function LocationSection() {
             id="location-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight"
           >
-            Sydney, Australia
+            <SeoHeadingText id="location-heading">Sydney, Australia</SeoHeadingText>
           </h2>
         </div>
 

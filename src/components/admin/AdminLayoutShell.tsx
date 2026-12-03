@@ -68,6 +68,14 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
     title: 'Website Content',
     subtitle: 'Manage landing page copy, images, and public website features',
   },
+  '/admin/seo': {
+    title: 'SEO Management',
+    subtitle: 'Manage search metadata and page headings for the public website',
+  },
+  '/seo': {
+    title: 'SEO Management',
+    subtitle: 'Manage search metadata and page headings for the public website',
+  },
   '/admin/account': {
     title: 'Account Settings',
     subtitle: 'Manage your Handcleaned Admin account password',
@@ -92,10 +100,13 @@ export function AdminLayoutShell({ children, userEmail, userName }: AdminLayoutS
     return <>{children}</>;
   }
 
-  const pageInfo = PAGE_TITLES[pathname || ''] || {
-    title: 'Admin CRM',
-    subtitle: 'Handcleaned Management System',
-  };
+  const pageInfo = PAGE_TITLES[pathname || ''] ||
+    (pathname?.startsWith('/admin/seo/') || pathname?.startsWith('/seo/')
+      ? PAGE_TITLES[pathname.startsWith('/seo/') ? '/seo' : '/admin/seo']
+      : {
+          title: 'Admin CRM',
+          subtitle: 'Handcleaned Management System',
+        });
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col text-[#1A2E44]">

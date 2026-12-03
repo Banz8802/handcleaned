@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { getSiteContent, type HeroContent } from "@/lib/data/contentConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 // ---------------------------------------------------------------------------
 // Bottom wave divider — organic foam/cloud shape that sits at the very bottom
@@ -140,12 +141,14 @@ export default function HeroSection({ content: customContent }: HeroSectionProps
 
           {/* Main heading */}
           <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.15] tracking-tight mb-6">
-            {headingLines.map((line, idx) => (
-              <span key={idx}>
-                {line}
-                {idx < headingLines.length - 1 && <br />}
-              </span>
-            ))}
+            <SeoHeadingText id="hero-heading">
+              {headingLines.map((line, idx) => (
+                <span key={idx}>
+                  {line}
+                  {idx < headingLines.length - 1 && <br />}
+                </span>
+              ))}
+            </SeoHeadingText>
           </h1>
 
           {/* Supporting paragraph */}

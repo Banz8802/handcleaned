@@ -1,4 +1,5 @@
 import BubbleDecoration from "@/components/ui/BubbleDecoration";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 export default function BookingHero() {
   return (
@@ -24,7 +25,7 @@ export default function BookingHero() {
         </span>
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-[800px] mx-auto mb-4">
-          Book Your Cleaning Service in Minutes
+          <SeoHeadingText id="hero-heading">Book Your Cleaning Service in Minutes</SeoHeadingText>
         </h1>
 
         <p className="text-gray-300 text-sm sm:text-base lg:text-lg max-w-[640px] mx-auto leading-relaxed">

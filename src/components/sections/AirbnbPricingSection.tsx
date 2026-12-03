@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 import {
   type PropertyType,
   type StoreyType,
@@ -25,7 +26,6 @@ export type { PropertyType, StoreyType, PricingCardConfig };
 interface AirbnbPricingSectionProps {
   onSelectOption?: (optionName: string, price: number, propertyType: string) => void;
 }
-
 export default function AirbnbPricingSection({ onSelectOption }: AirbnbPricingSectionProps) {
   const router = useRouter();
   const [pricingRates, setPricingRatesState] = useState<PricingRatesConfig>(() => getPricingRates());
@@ -124,7 +124,7 @@ export default function AirbnbPricingSection({ onSelectOption }: AirbnbPricingSe
             id="airbnb-pricing-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[700px] mx-auto mb-4"
           >
-            Airbnb Cleaning Pricing Options
+            <SeoHeadingText id="airbnb-pricing-heading">Airbnb Cleaning Pricing Options</SeoHeadingText>
           </h2>
           <p className="text-gray-600 text-sm sm:text-base max-w-[620px] mx-auto leading-relaxed">
             Select your property size and storey configuration below to calculate exact turnover costs across our 3 tailored cleaning packages.

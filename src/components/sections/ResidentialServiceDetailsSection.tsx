@@ -1,4 +1,5 @@
 import { getSiteContent } from "@/lib/data/contentConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 const FEATURE_ICONS = [
   (
@@ -37,7 +38,7 @@ export default function ResidentialServiceDetailsSection() {
             id="residential-details-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight max-w-[650px] mx-auto"
           >
-            {content.featuresTitle}
+            <SeoHeadingText id="residential-details-heading">{content.featuresTitle}</SeoHeadingText>
           </h2>
         </div>
 

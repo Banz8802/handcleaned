@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getSiteContent, type HomeAboutContent } from "@/lib/data/contentConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 // ---------------------------------------------------------------------------
 // ImageCollage — collage layout with rounded corners
@@ -68,7 +69,7 @@ export default function AboutSection({ content: customContent }: AboutSectionPro
               id="about-heading"
               className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight mb-5"
             >
-              {content.heading}
+              <SeoHeadingText id="about-heading">{content.heading}</SeoHeadingText>
             </h2>
 
             <p className="text-gray-500 text-base leading-relaxed mb-8 max-w-[480px] mx-auto lg:mx-0 whitespace-pre-line">

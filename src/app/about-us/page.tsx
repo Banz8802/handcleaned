@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import AboutUsHeroSection from "@/components/sections/AboutUsHeroSection";
 import AboutUsIntroSection from "@/components/sections/AboutUsIntroSection";
 import AboutUsServiceApproachSection from "@/components/sections/AboutUsServiceApproachSection";
@@ -7,25 +8,34 @@ import AboutUsCommitmentSection from "@/components/sections/AboutUsCommitmentSec
 import AboutUsMissionSection from "@/components/sections/AboutUsMissionSection";
 import AboutUsCtaSection from "@/components/sections/AboutUsCtaSection";
 
-export const metadata: Metadata = buildPageMetadata('aboutUs');
-
 import { getAdminSiteContent } from "@/services/adminContentService";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("aboutUs");
+}
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function AboutUsPage() {
-  const content = await getAdminSiteContent();
+  const [content, seo] = await Promise.all([
+    getAdminSiteContent(),
+    getPublishedPageSeo("aboutUs"),
+  ]);
 
   return (
-    <main className="min-h-screen bg-white">
-      <AboutUsHeroSection content={content.aboutPage.hero} />
-      <AboutUsIntroSection content={content.aboutPage.intro} />
-      <AboutUsServiceApproachSection />
-      <AboutUsCommitmentSection />
-      <AboutUsMissionSection />
-      <AboutUsCtaSection />
-    </main>
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="min-h-screen bg-white">
+        <AboutUsHeroSection content={content.aboutPage.hero} />
+        <AboutUsIntroSection content={content.aboutPage.intro} />
+        <AboutUsServiceApproachSection />
+        <AboutUsCommitmentSection />
+        <AboutUsMissionSection />
+        <AboutUsCtaSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }
 

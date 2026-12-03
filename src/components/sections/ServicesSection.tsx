@@ -1,6 +1,7 @@
 import ServiceCard, { type ServiceCardData } from "@/components/ui/ServiceCard";
 import BubbleDecoration from "@/components/ui/BubbleDecoration";
 import { getSiteContent } from "@/lib/data/contentConfig";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 // ---------------------------------------------------------------------------
 // Section label — shared pattern across all sections
@@ -88,9 +89,11 @@ export default function ServicesSection() {
             id="services-heading"
             className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A2E44] leading-tight tracking-tight"
           >
-            Professional Cleaning
-            <br className="hidden sm:block" />
-            {" "}Services
+            <SeoHeadingText id="services-heading">
+              Professional Cleaning
+              <br className="hidden sm:block" />
+              {" "}Services
+            </SeoHeadingText>
           </h2>
         </div>
 

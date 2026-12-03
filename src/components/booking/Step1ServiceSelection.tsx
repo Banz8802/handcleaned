@@ -1,4 +1,5 @@
 import type { BookingService } from "@/lib/types/booking";
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
 
 interface Step1ServiceSelectionProps {
   services: BookingService[];
@@ -20,7 +21,7 @@ export default function Step1ServiceSelection({
           Step 1 of 5
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#1A2E44]">
-          Select Cleaning Service
+          <SeoHeadingText id="booking-step1">Select Cleaning Service</SeoHeadingText>
         </h2>
         <p className="text-gray-500 text-sm mt-1">
           Choose the service type that fits your property needs.

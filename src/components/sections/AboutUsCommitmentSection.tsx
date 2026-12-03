@@ -1,3 +1,5 @@
+import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
+
 function SectionLabel({ text }: { text: string }) {
   return (
     <span className="inline-block text-[#00AEEF] text-xs font-semibold uppercase tracking-[0.15em] mb-3">
@@ -5,7 +7,6 @@ function SectionLabel({ text }: { text: string }) {
     </span>
   );
 }
-
 const COMMITMENTS = [
   {
     number: "01",
@@ -76,7 +77,7 @@ export default function AboutUsCommitmentSection() {
             id="commitment-heading"
             className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1A2E44] leading-tight tracking-tight mb-4"
           >
-            Our Commitment
+            <SeoHeadingText id="commitment-heading">Our Commitment</SeoHeadingText>
           </h2>
 
           <p className="text-gray-600 text-base sm:text-lg leading-relaxed">

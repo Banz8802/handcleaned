@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo/seoConfig";
+import { getPublishedMetadata, getPublishedPageSeo } from "@/services/pageSeoService";
+import { ManagedHeadingProvider } from "@/components/seo/ManagedHeadingProvider";
 import AirbnbHeroSection from "@/components/sections/AirbnbHeroSection";
 import AirbnbPricingSection from "@/components/sections/AirbnbPricingSection";
 import AirbnbServiceDetailsSection from "@/components/sections/AirbnbServiceDetailsSection";
@@ -9,18 +10,26 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
-export const metadata: Metadata = buildPageMetadata('airbnbCleaning');
-
 import { getAdminSiteContent } from "@/services/adminContentService";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getPublishedMetadata("airbnbCleaning");
+}
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function AirbnbCleaningPage() {
-  const content = await getAdminSiteContent();
+  const [content, seo] = await Promise.all([
+    getAdminSiteContent(),
+    getPublishedPageSeo("airbnbCleaning"),
+  ]);
 
   return (
-    <main className="flex flex-col min-h-screen">
+    <ManagedHeadingProvider
+      values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
+    >
+      <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <AirbnbHeroSection content={content.airbnbPage.hero} />
 
@@ -49,7 +58,8 @@ export default async function AirbnbCleaningPage() {
       />
 
       {/* Reused Homepage Location Map Section */}
-      <LocationSection />
-    </main>
+        <LocationSection />
+      </main>
+    </ManagedHeadingProvider>
   );
 }
