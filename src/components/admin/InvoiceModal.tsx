@@ -11,17 +11,40 @@ interface InvoiceModalProps {
   onClose: () => void;
 }
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    };
+    return entities[character];
+  });
+}
+
 export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [editedInvoiceNumber, setEditedInvoiceNumber] = useState<{
+    bookingId: string;
+    value: string;
+  } | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const customerName = booking ? `${booking.first_name} ${booking.last_name}`.trim() : '';
-  const invoiceNumber = booking ? `INV-${booking.booking_reference}` : '';
-  const pdfFileName = `${invoiceNumber}_${customerName}_Admin CRM _ Handcleaned`;
+  const defaultInvoiceNumber = booking ? `INV-${booking.booking_reference}` : '';
+  const invoiceNumber = booking
+    ? editedInvoiceNumber?.bookingId === booking.id
+      ? editedInvoiceNumber.value
+      : defaultInvoiceNumber
+    : '';
+  const safeInvoiceNumber = invoiceNumber.replace(/[<>:"/\\|?*\u0000-\u001F]/g, '-');
+  const pdfFileName = `${safeInvoiceNumber}_${customerName}_Admin CRM _ Handcleaned`;
 
   useEffect(() => {
     if (booking) {
@@ -63,7 +86,7 @@ export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>${pdfFileName}</title>
+  <title>${escapeHtml(pdfFileName)}</title>
   <style>
     @page {
       size: A4 portrait;
@@ -294,7 +317,7 @@ export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
         <span class="invoice-badge">${isPaid ? 'PAID IN FULL' : 'PAYMENT DUE'}</span>
         <h2 class="meta-title">TAX INVOICE</h2>
         <div class="meta-details">
-          <strong>Invoice No:</strong> ${invoiceNumber}<br>
+          <strong>Invoice No:</strong> ${escapeHtml(invoiceNumber)}<br>
           <strong>Issue Date:</strong> ${invoiceDate}<br>
           <strong>Booking Ref:</strong> ${booking.booking_reference}<br>
           <strong>Service Date:</strong> ${booking.booking_date} (${booking.booking_time})
@@ -485,9 +508,21 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
                   <span className="text-sm font-bold text-white tracking-wide">
                     Tax Invoice
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#00AEEF] bg-[#00AEEF]/10 px-2 py-0.5 rounded-md border border-[#00AEEF]/30">
-                    {invoiceNumber}
-                  </span>
+                  <input
+                    type="text"
+                    aria-label="Invoice number"
+                    title="Edit invoice number"
+                    value={invoiceNumber}
+                    onChange={(event) => {
+                      if (booking) {
+                        setEditedInvoiceNumber({
+                          bookingId: booking.id,
+                          value: event.target.value,
+                        });
+                      }
+                    }}
+                    className="w-36 text-xs font-mono font-bold text-[#00AEEF] bg-[#00AEEF]/10 px-2 py-0.5 rounded-md border border-[#00AEEF]/30 focus:border-[#00AEEF] focus:outline-none focus:ring-1 focus:ring-[#00AEEF]/50"
+                  />
                 </div>
                 <p className="text-[11px] text-slate-400">
                   GST Compliant Australian Tax Receipt (Single-Page A4)
