@@ -29,7 +29,7 @@ function getSigningSecret(): string {
 
   if (!secret) {
     throw new Error(
-      '[adminAuth] No session signing secret found. Please configure ADMIN_SESSION_SECRET, SUPABASE_SERVICE_ROLE_KEY, or STRIPE_SECRET_KEY.'
+      '[adminAuth] No session signing secret found. Please configure ADMIN_SESSION_SECRET, SUPABASE_SERVICE_ROLE_KEY, STRIPE_SECRET_KEY, or RESEND_API_KEY.'
     );
   }
 
@@ -82,67 +82,81 @@ function verifySignedToken<T = Record<string, unknown>>(token: string): T | null
 }
 
 /**
- * Attempt authentication for an admin user.
- * Tries Supabase Auth first, then verifies against configured admin credentials.
+ * Authenticate the configured admin using the same Supabase Auth account used
+ * by the password-change and password-reset flows.
  */
 export async function authenticateAdmin(
   email: string,
   password: string
 ): Promise<{ success: boolean; error?: string; user?: AdminUser }> {
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return { success: false, error: 'Email and password are required.' };
+  }
+
   const cleanEmail = email.trim().toLowerCase();
 
   if (!cleanEmail || !password) {
     return { success: false, error: 'Email and password are required.' };
   }
 
-  // 1. Try Supabase Auth first
+  const configuredAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!configuredAdminEmail) {
+    return {
+      success: false,
+      error: 'Admin authentication is misconfigured: ADMIN_EMAIL is not set.',
+    };
+  }
+
+  if (cleanEmail !== configuredAdminEmail) {
+    return {
+      success: false,
+      error: 'Invalid email or password. Please verify your admin credentials.',
+    };
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    return {
+      success: false,
+      error:
+        'Admin authentication is misconfigured: set NEXT_PUBLIC_SUPABASE_URL and either NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY or NEXT_PUBLIC_SUPABASE_ANON_KEY.',
+    };
+  }
+
+  let user: AdminUser;
   try {
     const supabase = getSupabaseServerClient();
     const { data, error } = await supabase.auth.signInWithPassword({
       email: cleanEmail,
-      password: password,
+      password,
     });
 
-    if (!error && data.user) {
-      const user: AdminUser = {
-        email: data.user.email || cleanEmail,
-        name: data.user.user_metadata?.full_name || 'Admin Manager',
-        role: 'admin',
+    if (error || !data.user) {
+      return {
+        success: false,
+        error: 'Invalid email or password. Please verify your admin credentials.',
       };
-      await setSessionCookie(user);
-      return { success: true, user };
     }
-  } catch (supabaseErr) {
-    // If Supabase auth is offline, proceed to fallback admin credentials verification
-    console.warn('[adminAuth] Supabase auth attempt notice:', supabaseErr);
-  }
 
-  // 2. Verified Admin Credential check strictly via environment variables
-  const configuredAdminEmail = (process.env.ADMIN_EMAIL || 'admin@handcleaned.com.au').toLowerCase();
-  const configuredAdminPassword = process.env.ADMIN_PASSWORD;
-
-  if (!configuredAdminPassword) {
-    console.error('[adminAuth] ADMIN_PASSWORD environment variable is not configured.');
-    return {
-      success: false,
-      error: 'Admin authentication is misconfigured: ADMIN_PASSWORD environment variable is not set.',
-    };
-  }
-
-  if (cleanEmail === configuredAdminEmail && password === configuredAdminPassword) {
-    const user: AdminUser = {
-      email: cleanEmail,
-      name: 'Handcleaned Business Owner',
+    user = {
+      email: data.user.email || cleanEmail,
+      name: data.user.user_metadata?.full_name || 'Admin Manager',
       role: 'admin',
     };
-    await setSessionCookie(user);
-    return { success: true, user };
+  } catch {
+    console.error('[adminAuth] Supabase Auth sign-in failed.');
+    return {
+      success: false,
+      error: 'Unable to reach Supabase Auth. Please try again later.',
+    };
   }
 
-  return {
-    success: false,
-    error: 'Invalid email or password. Please verify your admin credentials.',
-  };
+  await setSessionCookie(user);
+  return { success: true, user };
 }
 
 /**
@@ -178,7 +192,15 @@ export async function getAdminSession(): Promise<AdminSession> {
     }
 
     const payload = verifySignedToken<{ user: AdminUser }>(token);
-    if (!payload || !payload.user) {
+    const configuredAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    if (
+      !payload ||
+      !payload.user ||
+      !configuredAdminEmail ||
+      typeof payload.user.email !== 'string' ||
+      payload.user.email.trim().toLowerCase() !== configuredAdminEmail ||
+      payload.user.role !== 'admin'
+    ) {
       return { authenticated: false, user: null };
     }
 
