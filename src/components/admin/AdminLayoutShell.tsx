@@ -76,6 +76,14 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
     title: 'SEO Management',
     subtitle: 'Manage search metadata and page headings for the public website',
   },
+  '/admin/landing-pages': {
+    title: 'Landing Page Management',
+    subtitle: 'Create, edit, preview, and publish SEO-ready website pages',
+  },
+  '/landing-pages': {
+    title: 'Landing Page Management',
+    subtitle: 'Create, edit, preview, and publish SEO-ready website pages',
+  },
   '/admin/account': {
     title: 'Account Settings',
     subtitle: 'Manage your Handcleaned Admin account password',
@@ -100,9 +108,14 @@ export function AdminLayoutShell({ children, userEmail, userName }: AdminLayoutS
     return <>{children}</>;
   }
 
+  let nestedPageTitleKey: string | null = null;
+  if (pathname?.startsWith('/seo/')) nestedPageTitleKey = '/seo';
+  else if (pathname?.startsWith('/admin/seo/')) nestedPageTitleKey = '/admin/seo';
+  else if (pathname?.startsWith('/landing-pages/')) nestedPageTitleKey = '/landing-pages';
+  else if (pathname?.startsWith('/admin/landing-pages/')) nestedPageTitleKey = '/admin/landing-pages';
   const pageInfo = PAGE_TITLES[pathname || ''] ||
-    (pathname?.startsWith('/admin/seo/') || pathname?.startsWith('/seo/')
-      ? PAGE_TITLES[pathname.startsWith('/seo/') ? '/seo' : '/admin/seo']
+    (nestedPageTitleKey
+      ? PAGE_TITLES[nestedPageTitleKey]
       : {
           title: 'Admin CRM',
           subtitle: 'Handcleaned Management System',

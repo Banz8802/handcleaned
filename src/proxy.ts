@@ -18,7 +18,7 @@ export function proxy(req: NextRequest) {
     }
 
     // 2. Standard admin routes on subdomain (/login, /dashboard, etc.) -> rewrite to /admin/*
-    const subdomainAdminRoutes = ['/login', '/reset-password', '/dashboard', '/bookings', '/transactions', '/reports', '/pricing', '/pricelist', '/content', '/seo', '/account'];
+    const subdomainAdminRoutes = ['/login', '/reset-password', '/dashboard', '/bookings', '/transactions', '/reports', '/pricing', '/pricelist', '/content', '/seo', '/landing-pages', '/account'];
     for (const route of subdomainAdminRoutes) {
       if (pathname === route || pathname.startsWith(`${route}/`)) {
         url.pathname = `/admin${pathname}`;

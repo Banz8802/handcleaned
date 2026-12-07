@@ -108,6 +108,16 @@ export function AdminSidebar({
       ),
     },
     {
+      name: 'Landing Pages',
+      href: `${base}/landing-pages`,
+      slug: 'landing-pages',
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 5h16M4 10h10M4 15h16M4 20h10" />
+        </svg>
+      ),
+    },
+    {
       name: 'Account Settings',
       href: `${base}/account`,
       slug: 'account',

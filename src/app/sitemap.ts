@@ -1,8 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo/seoConfig';
+import { getPublishedLandingPages } from '@/services/landingPageService';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date();
+  let landingPages: Awaited<ReturnType<typeof getPublishedLandingPages>> = [];
+  try {
+    landingPages = await getPublishedLandingPages();
+  } catch (error) {
+    console.error(
+      '[sitemap] Could not load published landing pages:',
+      error instanceof Error ? error.message : String(error)
+    );
+  }
 
   return [
     {
@@ -53,6 +63,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.3,
     },
+    ...landingPages.map((page) => ({
+      url: `${SITE_URL}/${page.slug}`,
+      lastModified: new Date(page.updatedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ];
 }
 
