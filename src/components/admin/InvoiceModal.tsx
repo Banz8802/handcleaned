@@ -3,12 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import type { AdminBooking } from '@/services/adminBookingService';
+import { updateBookingReferenceAction } from '@/app/actions/adminActions';
 import { INVOICE_HEADER_BANNER, INVOICE_FOOTER_BANNER, INVOICE_SIGNATURE } from '@/lib/data/invoiceBanner';
 
 interface InvoiceModalProps {
   booking: AdminBooking | null;
   isOpen?: boolean;
   onClose: () => void;
+  onSaved?: (bookingReference: string) => void;
 }
 
 function escapeHtml(value: string) {
@@ -24,9 +26,14 @@ function escapeHtml(value: string) {
   });
 }
 
-export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
+export function InvoiceModal({ booking, onClose, onSaved }: InvoiceModalProps) {
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isSavingReference, setIsSavingReference] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
   const [editedInvoiceNumber, setEditedInvoiceNumber] = useState<{
     bookingId: string;
     value: string;
@@ -37,7 +44,7 @@ export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
   }, []);
 
   const customerName = booking ? `${booking.first_name} ${booking.last_name}`.trim() : '';
-  const defaultInvoiceNumber = booking ? `INV-${booking.booking_reference}` : '';
+  const defaultInvoiceNumber = booking ? booking.booking_reference : '';
   const invoiceNumber = booking
     ? editedInvoiceNumber?.bookingId === booking.id
       ? editedInvoiceNumber.value
@@ -80,6 +87,40 @@ export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
   const gstAmount = totalAmount - subtotal;
   const isPaid = booking.payment_status === 'paid';
   const balanceDue = isPaid ? 0 : totalAmount;
+
+  const handleSaveInvoiceNumber = async () => {
+    const normalizedReference = invoiceNumber.trim();
+    if (!normalizedReference) {
+      setSaveFeedback({ type: 'error', text: 'Invoice number cannot be empty.' });
+      return;
+    }
+
+    setIsSavingReference(true);
+    setSaveFeedback(null);
+    try {
+      const result = await updateBookingReferenceAction(booking.id, normalizedReference);
+      if (!result.success) {
+        setSaveFeedback({ type: 'error', text: result.error || 'Failed to save invoice number.' });
+        return;
+      }
+
+      const savedReference = result.data ?? normalizedReference;
+      setEditedInvoiceNumber({ bookingId: booking.id, value: savedReference });
+      onSaved?.(savedReference);
+      setSaveFeedback({ type: 'success', text: 'Saved' });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Failed to save invoice number.';
+      setSaveFeedback({ type: 'error', text: message });
+    } finally {
+      setIsSavingReference(false);
+    }
+  };
+
+  const handleClose = () => {
+    setEditedInvoiceNumber(null);
+    setSaveFeedback(null);
+    onClose();
+  };
 
   const generateSinglePageInvoiceHtml = () => {
     return `<!DOCTYPE html>
@@ -319,7 +360,7 @@ export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
         <div class="meta-details">
           <strong>Invoice No:</strong> ${escapeHtml(invoiceNumber)}<br>
           <strong>Issue Date:</strong> ${invoiceDate}<br>
-          <strong>Booking Ref:</strong> ${booking.booking_reference}<br>
+          <strong>Booking Ref:</strong> ${escapeHtml(invoiceNumber)}<br>
           <strong>Service Date:</strong> ${booking.booking_date} (${booking.booking_time})
         </div>
       </div>
@@ -371,7 +412,7 @@ export function InvoiceModal({ booking, onClose }: InvoiceModalProps) {
       <div class="payment-col">
         <div class="payment-box">
           <strong>${isPaid ? 'Payment Confirmed' : 'Payment Instructions (Bank Transfer)'}:</strong><br>
-          ${isPaid ? `Paid in full via Stripe Card Checkout.<br>Transaction Reference: <strong>${booking.booking_reference}</strong>.<br>Thank you for choosing HandCleaned!` : `<strong>Account Name:</strong> Mayra Bedoya Quintero<br><strong>Bank:</strong> Commonwealth Bank Of Australia<br><strong>BSB:</strong> 062006 &bull; <strong>Account Number:</strong> 1343 6065<br><strong>Reference:</strong> ${booking.booking_reference}`}
+          ${isPaid ? `Paid in full via Stripe Card Checkout.<br>Transaction Reference: <strong>${escapeHtml(invoiceNumber)}</strong>.<br>Thank you for choosing HandCleaned!` : `<strong>Account Name:</strong> Mayra Bedoya Quintero<br><strong>Bank:</strong> Commonwealth Bank Of Australia<br><strong>BSB:</strong> 062006 &bull; <strong>Account Number:</strong> 1343 6065<br><strong>Reference:</strong> ${escapeHtml(invoiceNumber)}`}
         </div>
         <div class="signature-box">
           <img src="${INVOICE_SIGNATURE}" alt="Mayra Bedoya Q." class="signature-img" />
@@ -510,20 +551,28 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
                   </span>
                   <input
                     type="text"
-                    aria-label="Invoice number"
-                    title="Edit invoice number"
+                    aria-label="Invoice number and booking reference"
+                    title="Edit invoice number and booking reference"
+                    maxLength={64}
                     value={invoiceNumber}
                     onChange={(event) => {
-                      if (booking) {
-                        setEditedInvoiceNumber({
-                          bookingId: booking.id,
-                          value: event.target.value,
-                        });
-                      }
+                      setEditedInvoiceNumber({
+                        bookingId: booking.id,
+                        value: event.target.value,
+                      });
+                      setSaveFeedback(null);
                     }}
                     className="w-36 text-xs font-mono font-bold text-[#00AEEF] bg-[#00AEEF]/10 px-2 py-0.5 rounded-md border border-[#00AEEF]/30 focus:border-[#00AEEF] focus:outline-none focus:ring-1 focus:ring-[#00AEEF]/50"
                   />
                 </div>
+                {saveFeedback && (
+                  <span
+                    role={saveFeedback.type === 'error' ? 'alert' : 'status'}
+                    className={`text-xs font-semibold ${saveFeedback.type === 'error' ? 'text-rose-400' : 'text-emerald-400'}`}
+                  >
+                    {saveFeedback.text}
+                  </span>
+                )}
                 <p className="text-[11px] text-slate-400">
                   GST Compliant Australian Tax Receipt (Single-Page A4)
                 </p>
@@ -531,6 +580,20 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
             </div>
 
             <div className="flex items-center gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                onClick={handleSaveInvoiceNumber}
+                disabled={
+                  isSavingReference ||
+                  !invoiceNumber.trim() ||
+                  invoiceNumber.trim() === booking.booking_reference
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                title="Save invoice number and booking reference"
+              >
+                {isSavingReference ? 'Saving...' : 'Save'}
+              </button>
+
               {/* Copy Summary Button */}
               <button
                 type="button"
@@ -584,7 +647,7 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
               {/* Close Button */}
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer ml-1"
                 aria-label="Close invoice"
               >
@@ -661,7 +724,7 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
                     <p>
                       <span className="text-slate-400">Booking Reference: </span>
                       <span className="font-mono font-bold text-[#00AEEF]">
-                        {booking.booking_reference}
+                        {invoiceNumber}
                       </span>
                     </p>
                     <p>
@@ -766,7 +829,7 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
                         Payment Recorded
                       </p>
                       <p className="text-[11px] text-emerald-700 mt-1">
-                        Paid in full via Stripe Card Checkout. Ref: {booking.booking_reference}.
+                        Paid in full via Stripe Card Checkout. Ref: {invoiceNumber}.
                       </p>
                     </div>
                   ) : (
@@ -777,7 +840,7 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
                         <p><strong>Bank:</strong> Commonwealth Bank Of Australia</p>
                         <p><strong>BSB:</strong> 062006</p>
                         <p><strong>Account Number:</strong> 1343 6065</p>
-                        <p><strong>Reference:</strong> {booking.booking_reference}</p>
+                        <p><strong>Reference:</strong> {invoiceNumber}</p>
                       </div>
                     </div>
                   )}
@@ -847,12 +910,12 @@ Mayra Bedoya Quintero | ABN: 51164078848 | 3 Sunbeam Street Campsie, NSW 2194 | 
           {/* Modal Bottom Bar (Hidden during print) */}
           <div className="no-print bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between text-xs shrink-0">
             <span className="text-slate-500">
-              Invoice for booking <strong className="text-slate-800">{booking.booking_reference}</strong>
+              Invoice for booking <strong className="text-slate-800">{invoiceNumber}</strong>
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="px-4 py-2 rounded-xl font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-200/60 transition-colors cursor-pointer"
               >
                 Close

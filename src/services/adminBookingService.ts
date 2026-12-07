@@ -269,6 +269,53 @@ export async function updatePaymentStatus(
 }
 
 /**
+ * Update a booking's reference number.
+ */
+export async function updateBookingReference(
+  id: string,
+  bookingReference: string
+): Promise<{ success: boolean; error: string | null }> {
+  try {
+    const supabase = getClient();
+    const { data: existingBooking, error: lookupError } = await supabase
+      .from('bookings')
+      .select('id')
+      .eq('booking_reference', bookingReference)
+      .neq('id', id)
+      .limit(1)
+      .maybeSingle();
+
+    if (lookupError) {
+      return { success: false, error: lookupError.message };
+    }
+    if (existingBooking) {
+      return { success: false, error: 'That booking reference is already in use.' };
+    }
+
+    const { data, error } = await supabase
+      .from('bookings')
+      .update({
+        booking_reference: bookingReference,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', id)
+      .select('id')
+      .maybeSingle();
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+    if (!data) {
+      return { success: false, error: 'Booking not found.' };
+    }
+    return { success: true, error: null };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return { success: false, error: msg };
+  }
+}
+
+/**
  * Aggregate top-level KPIs from real Supabase booking records.
  * Returns exact metrics, or zero counts with error information if DB is unreachable.
  */

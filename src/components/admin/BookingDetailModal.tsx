@@ -20,6 +20,7 @@ interface BookingDetailModalProps {
   booking: AdminBooking | null;
   onClose: () => void;
   onUpdated?: () => void;
+  onBookingReferenceUpdated?: (bookingReference: string) => void;
   pricingRates?: PricingRatesConfig;
 }
 
@@ -27,6 +28,7 @@ export function BookingDetailModal({
   booking,
   onClose,
   onUpdated,
+  onBookingReferenceUpdated,
   pricingRates,
 }: BookingDetailModalProps) {
   const [isPending, startTransition] = useTransition();
@@ -487,6 +489,7 @@ export function BookingDetailModal({
       <InvoiceModal
         booking={showInvoice ? booking : null}
         onClose={() => setShowInvoice(false)}
+        onSaved={onBookingReferenceUpdated}
       />
     </div>
   );

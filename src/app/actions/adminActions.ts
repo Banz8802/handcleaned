@@ -1,7 +1,7 @@
 'use server';
 
 import { authenticateAdmin, logoutAdmin, getAdminSession } from '@/services/adminAuthService';
-import { updateBookingStatus, updatePaymentStatus, updateBookingDetails, type AdminBooking } from '@/services/adminBookingService';
+import { updateBookingStatus, updatePaymentStatus, updateBookingDetails, updateBookingReference, type AdminBooking } from '@/services/adminBookingService';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
@@ -97,6 +97,42 @@ export async function updatePaymentStatusAction(
   revalidatePath('/transactions');
   revalidatePath('/dashboard');
   return { success: true };
+}
+
+/**
+ * Save an edited booking reference from the invoice editor.
+ */
+export async function updateBookingReferenceAction(
+  id: string,
+  bookingReference: string
+): Promise<AdminActionResponse<string>> {
+  const session = await getAdminSession();
+  if (!session.authenticated) {
+    return { success: false, error: 'Unauthorized. Please log in.' };
+  }
+
+  if (typeof bookingReference !== 'string') {
+    return { success: false, error: 'Enter a valid booking reference.' };
+  }
+
+  const normalizedReference = bookingReference.trim();
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/.test(normalizedReference)) {
+    return {
+      success: false,
+      error: 'Enter a reference using letters, numbers, and hyphens (up to 64 characters).',
+    };
+  }
+
+  const result = await updateBookingReference(id, normalizedReference);
+  if (!result.success) {
+    return { success: false, error: result.error || 'Failed to update booking reference.' };
+  }
+
+  revalidatePath('/admin/bookings');
+  revalidatePath('/admin/transactions');
+  revalidatePath('/admin/dashboard');
+
+  return { success: true, data: normalizedReference };
 }
 
 /**

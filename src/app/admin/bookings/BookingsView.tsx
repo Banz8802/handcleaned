@@ -516,6 +516,23 @@ export function BookingsView({ initialBookings, dbError, pricingRates }: Booking
         onUpdated={() => {
           setBookings([...bookings]);
         }}
+        onBookingReferenceUpdated={(bookingReference) => {
+          const bookingId = selectedBooking?.id;
+          if (!bookingId) return;
+
+          setBookings((currentBookings) =>
+            currentBookings.map((booking) =>
+              booking.id === bookingId
+                ? { ...booking, booking_reference: bookingReference }
+                : booking
+            )
+          );
+          setSelectedBooking((currentBooking) =>
+            currentBooking?.id === bookingId
+              ? { ...currentBooking, booking_reference: bookingReference }
+              : currentBooking
+          );
+        }}
       />
     </div>
   );

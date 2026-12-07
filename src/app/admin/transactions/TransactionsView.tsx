@@ -425,12 +425,46 @@ export function TransactionsView({ initialBookings, dbError }: TransactionsViewP
         booking={selectedBooking}
         onClose={() => setSelectedBooking(null)}
         onUpdated={() => setBookings([...bookings])}
+        onBookingReferenceUpdated={(bookingReference) => {
+          const bookingId = selectedBooking?.id;
+          if (!bookingId) return;
+
+          setBookings((currentBookings) =>
+            currentBookings.map((booking) =>
+              booking.id === bookingId
+                ? { ...booking, booking_reference: bookingReference }
+                : booking
+            )
+          );
+          setSelectedBooking((currentBooking) =>
+            currentBooking?.id === bookingId
+              ? { ...currentBooking, booking_reference: bookingReference }
+              : currentBooking
+          );
+        }}
       />
 
       {/* Tax Invoice Modal */}
       <InvoiceModal
         booking={selectedInvoiceBooking}
         onClose={() => setSelectedInvoiceBooking(null)}
+        onSaved={(bookingReference) => {
+          const bookingId = selectedInvoiceBooking?.id;
+          if (!bookingId) return;
+
+          setBookings((currentBookings) =>
+            currentBookings.map((booking) =>
+              booking.id === bookingId
+                ? { ...booking, booking_reference: bookingReference }
+                : booking
+            )
+          );
+          setSelectedInvoiceBooking((currentBooking) =>
+            currentBooking?.id === bookingId
+              ? { ...currentBooking, booking_reference: bookingReference }
+              : currentBooking
+          );
+        }}
       />
     </div>
   );
