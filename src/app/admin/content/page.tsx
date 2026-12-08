@@ -9,5 +9,11 @@ export default async function AdminContentPage() {
   const content = await getAdminSiteContent();
   const mediaAssets = getAvailableMediaAssets();
 
-  return <ContentView initialContent={content} mediaAssets={mediaAssets} />;
+  return (
+    <ContentView
+      initialContent={content}
+      mediaAssets={mediaAssets}
+      videoLifecycleEnabled={process.env.VIDEO_LIFECYCLE_ENABLED === 'true'}
+    />
+  );
 }

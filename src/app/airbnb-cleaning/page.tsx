@@ -11,6 +11,7 @@ import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
 import { getAdminSiteContent } from "@/services/adminContentService";
+import { getPublishedVideoPlacement } from "@/services/videoLifecycleService";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPublishedMetadata("airbnbCleaning");
@@ -20,9 +21,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function AirbnbCleaningPage() {
-  const [content, seo] = await Promise.all([
+  const [content, seo, videoSources] = await Promise.all([
     getAdminSiteContent(),
     getPublishedPageSeo("airbnbCleaning"),
+    getPublishedVideoPlacement("airbnb-cleaning.hero"),
   ]);
 
   return (
@@ -31,7 +33,7 @@ export default async function AirbnbCleaningPage() {
     >
       <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <AirbnbHeroSection content={content.airbnbPage.hero} />
+      <AirbnbHeroSection content={content.airbnbPage.hero} videoSources={videoSources} />
 
       {/* Main Pricing Section featuring 4 Pricing Cards */}
       <AirbnbPricingSection />

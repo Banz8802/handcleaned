@@ -15,7 +15,6 @@ function ImageCollage({ src }: { src: string }) {
         fill
         className="object-cover"
         sizes="(max-width: 580px) 100vw, 580px"
-        priority
       />
     </div>
   );

@@ -163,7 +163,11 @@ export async function saveAdminSiteContent(
     const merged: SiteContentConfig = {
       ...current,
       ...newContent,
-      hero: { ...current.hero, ...(newContent.hero || {}) },
+      hero: {
+        ...current.hero,
+        ...(newContent.hero || {}),
+        videoUrl: current.hero.videoUrl,
+      },
       homeAbout: { ...current.homeAbout, ...(newContent.homeAbout || {}) },
       aboutPage: {
         hero: { ...current.aboutPage.hero, ...(newContent.aboutPage?.hero || {}) },

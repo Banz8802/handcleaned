@@ -71,12 +71,14 @@ function Badge({ text }: { text: string }) {
 }
 
 import { getSiteContent, type ServicePageContent } from "@/lib/data/contentConfig";
+import type { PublishedVideoSources } from "@/lib/video/videoTypes";
 
 interface AirbnbHeroSectionProps {
   content?: ServicePageContent['hero'];
+  videoSources?: PublishedVideoSources | null;
 }
 
-export default function AirbnbHeroSection({ content: customContent }: AirbnbHeroSectionProps) {
+export default function AirbnbHeroSection({ content: customContent, videoSources }: AirbnbHeroSectionProps) {
   const content = customContent || getSiteContent().airbnbPage.hero;
   const headingLines = (content.heading || "").split("\n");
 
@@ -87,8 +89,10 @@ export default function AirbnbHeroSection({ content: customContent }: AirbnbHero
     >
       {/* Background Video */}
       <video
+        key={videoSources?.assetId || "legacy-airbnb-video"}
         className="absolute inset-0 h-full w-full object-cover object-center z-0"
-        src="/videos/hero-bg-final.webm"
+        src={videoSources ? undefined : "/videos/hero-bg-final.webm"}
+        poster={videoSources?.posterUrl}
         autoPlay
         muted
         loop
@@ -96,7 +100,14 @@ export default function AirbnbHeroSection({ content: customContent }: AirbnbHero
         preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-      />
+      >
+        {videoSources && (
+          <>
+            <source src={videoSources.webmUrl} type='video/webm; codecs="vp9"' />
+            <source src={videoSources.mp4Url} type='video/mp4; codecs="avc1.42E01E"' />
+          </>
+        )}
+      </video>
 
       {/* Brand Overlay preserving existing colors and ensuring readability */}
       <div

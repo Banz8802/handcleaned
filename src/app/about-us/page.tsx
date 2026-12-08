@@ -9,6 +9,7 @@ import AboutUsMissionSection from "@/components/sections/AboutUsMissionSection";
 import AboutUsCtaSection from "@/components/sections/AboutUsCtaSection";
 
 import { getAdminSiteContent } from "@/services/adminContentService";
+import { getPublishedVideoPlacement } from "@/services/videoLifecycleService";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPublishedMetadata("aboutUs");
@@ -18,9 +19,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function AboutUsPage() {
-  const [content, seo] = await Promise.all([
+  const [content, seo, videoSources] = await Promise.all([
     getAdminSiteContent(),
     getPublishedPageSeo("aboutUs"),
+    getPublishedVideoPlacement("about-us.hero"),
   ]);
 
   return (
@@ -28,7 +30,7 @@ export default async function AboutUsPage() {
       values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
     >
       <main className="min-h-screen bg-white">
-        <AboutUsHeroSection content={content.aboutPage.hero} />
+        <AboutUsHeroSection content={content.aboutPage.hero} videoSources={videoSources} />
         <AboutUsIntroSection content={content.aboutPage.intro} />
         <AboutUsServiceApproachSection />
         <AboutUsCommitmentSection />

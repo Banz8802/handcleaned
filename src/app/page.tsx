@@ -10,6 +10,7 @@ import TestimonialSection from "@/components/sections/TestimonialSection";
 import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 import { getAdminSiteContent } from "@/services/adminContentService";
+import { getPublishedVideoPlacement } from "@/services/videoLifecycleService";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPublishedMetadata("home");
@@ -19,9 +20,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function Home() {
-  const [content, seo] = await Promise.all([
+  const [content, seo, videoSources] = await Promise.all([
     getAdminSiteContent(),
     getPublishedPageSeo("home"),
+    getPublishedVideoPlacement("homepage.hero"),
   ]);
 
   return (
@@ -29,7 +31,7 @@ export default async function Home() {
       values={seo ? { ...seo.h2_headings, "hero-heading": seo.h1_heading } : {}}
     >
       <main className="flex flex-col">
-        <HeroSection content={content.hero} />
+        <HeroSection content={content.hero} videoSources={videoSources} />
         <AboutSection content={content.homeAbout} />
         <ServicesSection />
         <BookingSection />

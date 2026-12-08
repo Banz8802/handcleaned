@@ -46,7 +46,13 @@ export default function ServiceCard({ title, description, price, image, href = "
 
       {/* ── Image slot ─────────────────────────────────────────────── */}
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-sky-50 flex-shrink-0">
-        <Image src={image} fill alt={title} className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        <Image
+          src={image}
+          fill
+          alt={title}
+          sizes="(min-width: 1200px) 266px, (min-width: 1024px) calc(25vw - 34px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 48px)"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
       </div>
 
       {/* ── Card body ──────────────────────────────────────────────── */}

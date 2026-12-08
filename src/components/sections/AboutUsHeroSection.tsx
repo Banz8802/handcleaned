@@ -72,12 +72,14 @@ function EyebrowBadge({ text }: { text: string }) {
 }
 
 import { getSiteContent, type AboutPageContent } from "@/lib/data/contentConfig";
+import type { PublishedVideoSources } from "@/lib/video/videoTypes";
 
 interface AboutUsHeroSectionProps {
   content?: AboutPageContent['hero'];
+  videoSources?: PublishedVideoSources | null;
 }
 
-export default function AboutUsHeroSection({ content: customContent }: AboutUsHeroSectionProps) {
+export default function AboutUsHeroSection({ content: customContent, videoSources }: AboutUsHeroSectionProps) {
   const content = customContent || getSiteContent().aboutPage.hero;
   const headingLines = (content.heading || "").split("\n");
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -89,7 +91,7 @@ export default function AboutUsHeroSection({ content: customContent }: AboutUsHe
         console.log("Autoplay was prevented:", err);
       });
     }
-  }, [videoUrl]);
+  }, [videoUrl, videoSources?.assetId]);
 
   return (
     <section
@@ -98,16 +100,24 @@ export default function AboutUsHeroSection({ content: customContent }: AboutUsHe
     >
       {/* Background Video (same as homepage) */}
       <video
-        key={videoUrl}
+        key={videoSources?.assetId || videoUrl}
         ref={videoRef}
-        src={videoUrl}
+        src={videoSources ? undefined : videoUrl}
+        poster={videoSources?.posterUrl}
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover z-0"
-      />
+      >
+        {videoSources && (
+          <>
+            <source src={videoSources.webmUrl} type='video/webm; codecs="vp9"' />
+            <source src={videoSources.mp4Url} type='video/mp4; codecs="avc1.42E01E"' />
+          </>
+        )}
+      </video>
 
       {/* Overlay to ensure text readability */}
       <div

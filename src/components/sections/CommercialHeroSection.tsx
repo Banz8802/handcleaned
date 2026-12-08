@@ -71,12 +71,14 @@ function Badge({ text }: { text: string }) {
 }
 
 import { getSiteContent, type ServicePageContent } from "@/lib/data/contentConfig";
+import type { PublishedVideoSources } from "@/lib/video/videoTypes";
 
 interface CommercialHeroSectionProps {
   content?: ServicePageContent['hero'];
+  videoSources?: PublishedVideoSources | null;
 }
 
-export default function CommercialHeroSection({ content: customContent }: CommercialHeroSectionProps) {
+export default function CommercialHeroSection({ content: customContent, videoSources }: CommercialHeroSectionProps) {
   const content = customContent || getSiteContent().commercialPage.hero;
   const headingLines = (content.heading || "").split("\n");
 
@@ -87,8 +89,10 @@ export default function CommercialHeroSection({ content: customContent }: Commer
     >
       {/* Background Video */}
       <video
+        key={videoSources?.assetId || "legacy-commercial-video"}
         className="absolute inset-0 h-full w-full object-cover object-center z-0"
-        src="/videos/hero-bg-final.webm"
+        src={videoSources ? undefined : "/videos/hero-bg-final.webm"}
+        poster={videoSources?.posterUrl}
         autoPlay
         muted
         loop
@@ -96,7 +100,14 @@ export default function CommercialHeroSection({ content: customContent }: Commer
         preload="auto"
         aria-hidden="true"
         tabIndex={-1}
-      />
+      >
+        {videoSources && (
+          <>
+            <source src={videoSources.webmUrl} type='video/webm; codecs="vp9"' />
+            <source src={videoSources.mp4Url} type='video/mp4; codecs="avc1.42E01E"' />
+          </>
+        )}
+      </video>
 
       {/* Brand Overlay preserving existing colors and ensuring readability */}
       <div

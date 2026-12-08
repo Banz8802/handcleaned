@@ -12,6 +12,7 @@ import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
 import { getAdminSiteContent } from "@/services/adminContentService";
+import { getPublishedVideoPlacement } from "@/services/videoLifecycleService";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPublishedMetadata("commercialCleaning");
@@ -21,9 +22,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function CommercialCleaningPage() {
-  const [content, seo] = await Promise.all([
+  const [content, seo, videoSources] = await Promise.all([
     getAdminSiteContent(),
     getPublishedPageSeo("commercialCleaning"),
+    getPublishedVideoPlacement("commercial-cleaning.hero"),
   ]);
 
   return (
@@ -32,7 +34,7 @@ export default async function CommercialCleaningPage() {
     >
       <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <CommercialHeroSection content={content.commercialPage.hero} />
+      <CommercialHeroSection content={content.commercialPage.hero} videoSources={videoSources} />
 
       {/* Main Commercial Pricing Calculator ($68/hr excl. GST) */}
       <CommercialPricingSection />

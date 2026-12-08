@@ -75,6 +75,7 @@ export default function TestimonialSection({ content: customContent }: Testimoni
                   src="/images/avatar1.jpg"
                   alt="Client review"
                   fill
+                  sizes="(min-width: 640px) 112px, 96px"
                   className="object-cover"
                 />
               </div>
@@ -85,6 +86,7 @@ export default function TestimonialSection({ content: customContent }: Testimoni
                   src={current.avatar || "/images/avatar2.jpg"}
                   alt={current.name || "Client review"}
                   fill
+                  sizes="(min-width: 640px) 176px, 144px"
                   className="object-cover"
                 />
               </div>
@@ -95,6 +97,7 @@ export default function TestimonialSection({ content: customContent }: Testimoni
                   src="/images/avatar3.jpg"
                   alt="Client review"
                   fill
+                  sizes="(min-width: 640px) 112px, 96px"
                   className="object-cover"
                 />
               </div>
@@ -105,6 +108,7 @@ export default function TestimonialSection({ content: customContent }: Testimoni
                   src="/images/avatar4.jpg"
                   alt="Client review"
                   fill
+                  sizes="(min-width: 640px) 112px, 96px"
                   className="object-cover"
                 />
               </div>
@@ -115,6 +119,7 @@ export default function TestimonialSection({ content: customContent }: Testimoni
                   src="/images/avatar1.jpg"
                   alt="Client review"
                   fill
+                  sizes="64px"
                   className="object-cover"
                 />
               </div>
@@ -125,6 +130,7 @@ export default function TestimonialSection({ content: customContent }: Testimoni
                   src="/images/avatar5.jpg"
                   alt="Client review"
                   fill
+                  sizes="(min-width: 640px) 112px, 96px"
                   className="object-cover"
                 />
               </div>

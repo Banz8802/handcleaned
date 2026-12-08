@@ -11,6 +11,7 @@ import CtaBannerSection from "@/components/sections/CtaBannerSection";
 import LocationSection from "@/components/sections/LocationSection";
 
 import { getAdminSiteContent } from "@/services/adminContentService";
+import { getPublishedVideoPlacement } from "@/services/videoLifecycleService";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPublishedMetadata("residentialCleaning");
@@ -20,9 +21,10 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function ResidentialCleaningPage() {
-  const [content, seo] = await Promise.all([
+  const [content, seo, videoSources] = await Promise.all([
     getAdminSiteContent(),
     getPublishedPageSeo("residentialCleaning"),
+    getPublishedVideoPlacement("residential-cleaning.hero"),
   ]);
 
   return (
@@ -31,7 +33,7 @@ export default async function ResidentialCleaningPage() {
     >
       <main className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <ResidentialHeroSection content={content.residentialPage.hero} />
+      <ResidentialHeroSection content={content.residentialPage.hero} videoSources={videoSources} />
 
       {/* Main Pricing Section featuring Regular & Deep Cleaning Calculator */}
       <ResidentialPricingSection />

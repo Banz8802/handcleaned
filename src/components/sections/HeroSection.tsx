@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { getSiteContent, type HeroContent } from "@/lib/data/contentConfig";
 import { SeoHeadingText } from "@/components/seo/ManagedHeadingProvider";
+import type { PublishedVideoSources } from "@/lib/video/videoTypes";
 
 // ---------------------------------------------------------------------------
 // Bottom wave divider — organic foam/cloud shape that sits at the very bottom
@@ -85,12 +86,13 @@ function Badge({ text }: { text: string }) {
 
 interface HeroSectionProps {
   content?: HeroContent;
+  videoSources?: PublishedVideoSources | null;
 }
 
 // ---------------------------------------------------------------------------
 // HeroSection — main export
 // ---------------------------------------------------------------------------
-export default function HeroSection({ content: customContent }: HeroSectionProps) {
+export default function HeroSection({ content: customContent, videoSources }: HeroSectionProps) {
   const content = customContent || getSiteContent().hero;
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -100,7 +102,7 @@ export default function HeroSection({ content: customContent }: HeroSectionProps
         console.log("Autoplay was prevented:", err);
       });
     }
-  }, [content.videoUrl]);
+  }, [content.videoUrl, videoSources?.assetId]);
 
   const headingLines = (content.heading || "").split("\n");
 
@@ -111,16 +113,24 @@ export default function HeroSection({ content: customContent }: HeroSectionProps
     >
       {/* Background Video */}
       <video
-        key={content.videoUrl}
+        key={videoSources?.assetId || content.videoUrl}
         ref={videoRef}
-        src={content.videoUrl || "/videos/hero-bg-final.webm"}
+        src={videoSources ? undefined : content.videoUrl || "/videos/hero-bg-final.webm"}
+        poster={videoSources?.posterUrl}
         autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         className="absolute inset-0 w-full h-full object-cover z-0"
-      />
+      >
+        {videoSources && (
+          <>
+            <source src={videoSources.webmUrl} type='video/webm; codecs="vp9"' />
+            <source src={videoSources.mp4Url} type='video/mp4; codecs="avc1.42E01E"' />
+          </>
+        )}
+      </video>
 
       {/* Overlay to ensure text readability */}
       <div
